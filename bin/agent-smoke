@@ -21,6 +21,7 @@ checks=(
   "git --version"
   "jq --version"
   "gcc --version"
+  "bash -lc 'command -v claude codex agy pi dsh node cargo go python'"
 )
 failed=0
 for c in "${checks[@]}"; do

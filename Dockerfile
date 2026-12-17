@@ -25,7 +25,8 @@ RUN apt-get update \
  && echo "${MISE_SHA256}  /usr/local/bin/mise" | sha256sum -c - \
  && chmod 0755 /usr/local/bin/mise \
  && useradd --uid 1000 --user-group --home-dir /workspace --create-home --shell /bin/bash agent \
- && install -d -o agent -g agent /opt/mise /opt/rustup /opt/cargo
+ && install -d -o agent -g agent /opt/mise /opt/rustup /opt/cargo \
+ && printf 'export PATH=/opt/mise/shims:/opt/cargo/bin:$PATH\n' > /etc/profile.d/mise.sh
 
 COPY mise.toml /etc/mise/config.toml
 COPY --chmod=0755 bin/agent-smoke /usr/local/bin/agent-smoke
