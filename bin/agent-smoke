@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -uo pipefail
+checks=(
+  "claude --version"
+  "codex --version"
+  "agy --version"
+  "pi --version"
+  "dsh --version"
+  "node --version"
+  "bun --version"
+  "deno --version"
+  "uv --version"
+  "python --version"
+  "go version"
+  "rustc --version"
+  "cargo --version"
+  "gh --version"
+  "rg --version"
+  "bwrap --version"
+  "tmux -V"
+  "git --version"
+  "jq --version"
+  "gcc --version"
+)
+failed=0
+for c in "${checks[@]}"; do
+  if out=$(bash -c "$c" 2>&1); then
+    status=ok
+  else
+    status=FAIL
+    failed=1
+  fi
+  printf '%-4s %-8s %s\n' "$status" "${c%% *}" "${out%%$'\n'*}"
+done
+exit "$failed"

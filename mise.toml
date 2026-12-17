@@ -1,0 +1,15 @@
+[tools]
+node = "26.15.0"
+bun = "1.4.5"
+deno = "2.9.9"
+uv = "0.13.16"
+python = "3.15.3"
+go = "1.27.5"
+rust = { version = "1.100.1", profile = "minimal", components = "clippy,rustfmt" }
+gh = "2.107.0"
+rg = "16.0.0"
+claude = "2.1.348"
+codex = "0.178.0"
+agy = "1.5.32"
+"npm:@mariozechner/pi-coding-agent" = "0.73.1"
+"npm:@deepseek-ai/dsh" = "0.3.0-rc.3"
